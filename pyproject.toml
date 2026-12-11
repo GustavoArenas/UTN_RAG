@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jarvis"
+version = "0.1.0"
+description = "JARVIS UTN: asistente de conocimiento técnico corporativo (RAG) para la EFI."
+readme = "README.md"
+requires-python = ">=3.11"
+# Versiones sin fijar: AGENTS.md exige verificarlas y fijarlas (lockfile) tras una prueba de compatibilidad.
+dependencies = [
+    "pydantic>=2.5",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+# Se agregan a medida que cada módulo los necesita (ver AGENTS.md, sección 3).
+rag = [
+    "google-genai",
+    "pinecone",
+    "pymupdf",
+    "pdfplumber",
+    "langchain-text-splitters",
+    "rank-bm25",
+    "sentence-transformers",
+    "numpy",
+]
+eval = ["ragas"]
+ui = ["streamlit"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

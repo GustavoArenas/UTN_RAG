@@ -1,0 +1,24 @@
+# Política y allowlist del corpus (AGENTS.md, secciones 6.2 y 6.5).
+# Solo política e IDs/hashes. No contiene texto de manuales ni secretos.
+# Estados de admisión: pending_review | approved_local | approved_external | quarantined | excluded
+# La autorización de cada fuente la decide un responsable humano.
+
+formats:
+  pdf:
+    policy: first_adapter        # primer adaptador obligatorio
+  docx:
+    policy: later_adapter
+  pptx:
+    policy: later_adapter
+  txt:
+    policy: quarantine           # contienen scripts; no ejecutar
+  hdx:
+    policy: quarantine           # formato no validado; no procesar
+
+# Cada entrada se completa tras revisar propiedad, confidencialidad y permisos.
+# Ejemplo (comentado):
+# - document_id: quectel-mqtt-v1-2
+#   sha256: "<hash de bytes>"
+#   status: pending_review
+#   approval_scope: []          # embeddings | vector_db | generation | evaluation | logging
+documents: []

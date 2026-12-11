@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- JARVIS: datos privados y artefactos locales (AGENTS.md 6.6) ---
+data/manuals/
+data/staging/
+data/manifests/
+*.hdx
+*.zip
+.env
+*.local.sqlite

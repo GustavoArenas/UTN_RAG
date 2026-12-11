@@ -1,0 +1,51 @@
+# Configuración única del RAG (AGENTS.md, sección 7.2).
+# Valores iniciales de ingeniería, pendientes de aprobación y benchmark.
+# No poner claves aquí: van en variables de entorno (.env).
+phase: pre_delivery
+
+corpus:
+  policy_file: config/corpus.yaml
+  active_snapshot: null  # obligatorio seleccionar un snapshot validado antes de consultar
+  require_external_approval: true
+  pilot_max_documents: 10
+
+chunking:
+  strategy: structural_recursive_parent_child
+  parent_target_tokens: 1600
+  child_target_tokens: 400
+  child_overlap_tokens: 60
+
+embedding:
+  provider: gemini
+  model: gemini-embedding-001
+  dimensions: 768
+  normalize_l2: true
+  document_task: RETRIEVAL_DOCUMENT
+  query_task: RETRIEVAL_QUERY
+
+vector_store:
+  provider: pinecone
+  metric: cosine
+
+retrieval:
+  dense_top_k: 20
+  lexical_top_k: 20
+  bm25_k1: 1.5
+  bm25_b: 0.75
+  rrf_constant: 60
+  rerank_candidates: 10
+  max_parents: 5
+
+reranker:
+  model: BAAI/bge-reranker-v2-m3
+  device: cpu
+
+context:
+  max_evidence_tokens: 8000
+
+features:
+  query_rewrite: false
+  multi_query: false
+  hyde: false
+  operational_sql: false
+  autonomous_agent: false
