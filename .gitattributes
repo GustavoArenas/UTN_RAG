@@ -1,0 +1,7 @@
+# Documentos binarios: Git no debe convertir finales de línea ni hacer diff de texto.
+*.pdf binary
+*.docx binary
+*.pptx binary
+*.xlsx binary
+*.zip binary
+*.sqlite binary
