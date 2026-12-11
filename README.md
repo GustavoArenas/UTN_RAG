@@ -7,7 +7,8 @@ Asistente de conocimiento técnico corporativo (RAG) para la Evaluación Final I
 ## Documentación
 
 - `consignas/`: condiciones de la pre-entrega y de la entrega final.
-- `md/AGENTE PARA VER.md`: propuesta de `AGENTS.md` (acuerdo de trabajo del equipo), pendiente de aprobación.
+- `AGENTS.md`: acuerdo de trabajo del equipo y de sus asistentes de IA, pendiente de aprobación.
+- `.kiro/steering/`: resumen de reglas que Kiro carga en cada sesión.
 - `docs/`: arquitectura y decisiones (ADR).
 
 ## Estructura

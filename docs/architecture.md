@@ -1,6 +1,6 @@
 # Arquitectura
 
-> Pendiente de completar. Fuente de referencia: `md/AGENTE PARA VER.md` (propuesta de AGENTS.md).
+> Pendiente de completar. Fuente de referencia: `AGENTS.md` (propuesta pendiente de aprobación).
 
 ## Pipeline de la preentrega (flujo fijo)
 
