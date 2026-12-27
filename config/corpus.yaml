@@ -21,4 +21,40 @@ formats:
 #   sha256: "<hash de bytes>"
 #   status: pending_review
 #   approval_scope: []          # embeddings | vector_db | generation | evaluation | logging
-documents: []
+# Piloto de la pre-entrega: 6 PDF confirmados por el integrante 1.
+# approved_local: solo procesamiento local. NO autoriza enviar texto ni vectores a Gemini ni a Pinecone;
+# eso exige approved_external con proveedor y finalidad explícitos (AGENTS.md 6.2).
+# Para HTTP(S) y MQTT se usa la copia canónica; la otra copia es un alias idéntico por hash.
+documents:
+  - document_id: quectel-at-commands-v1-5
+    file: "Quectel_BC660K-GL&BC950K-GL_AT_Commands_Manual_V1.5.pdf"
+    sha256: "93259715d075b704e6e5cbe83af073983f516862fa41e664e73c30108275edce"
+    status: approved_local
+    approval_scope: []
+  - document_id: quectel-mqtt-v1-2
+    file: "Quectel_BC660K-GL&BC950K-GL_MQTT_Application_Note_V1.2.pdf"
+    sha256: "17495ae84e169004e84e14c107b11f4c8d29f77be9e15bf3034a95d80bef2371"
+    aliases: ["Quectel_BC660K-GL_BC950K-GL_MQTT_Application_Note_V1.2.pdf"]
+    status: approved_local
+    approval_scope: []
+  - document_id: quectel-psm-v1-0
+    file: "Quectel_BC660K-GL&BC950K-GL_PSM_Application_Note_V1.0.pdf"
+    sha256: "2313e5a05ae1c1f1ca6d6bffb2a5b670713084c44ac405f22f15b108b9f33849"
+    status: approved_local
+    approval_scope: []
+  - document_id: quectel-network-searching-v1-1
+    file: "Quectel_BC660K-GL&BC950K-GL_Network_Searching_Scheme_Introduction_V1.1.pdf"
+    sha256: "3e3feb6ce0fd75173aca19cee7a77042779876fdcd35ef09704ffef67f293972"
+    status: approved_local
+    approval_scope: []
+  - document_id: quectel-http-s-v1-1
+    file: "Quectel_BC660K-GL&BC950K-GL_HTTP(S)_Application_Note_V1.1.pdf"
+    sha256: "64f39052c1c0012436c3581cbe6469b406c7ad753f3b4595a1481a27a1466d0e"
+    aliases: ["Quectel_BC660K-GL_BC950K-GL_HTTP(S)_Application_Note_V1.1.pdf"]
+    status: approved_local
+    approval_scope: []
+  - document_id: quectel-coap-v1-1
+    file: "Quectel_BC660K-GL&BC950K-GL_CoAP_Application_Note_V1.1.pdf"
+    sha256: "e13afbb0ba33a532313f17aeb244e5f6631767e1ff37cde9524846c54bcbebf0"
+    status: approved_local
+    approval_scope: []
