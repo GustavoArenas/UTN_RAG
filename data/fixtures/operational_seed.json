@@ -1,0 +1,120 @@
+{
+  "_meta": {
+    "sintetico": true,
+    "descripcion": "Datos operativos SIMULADOS para la PoC JARVIS. Ninguna fila corresponde a equipos o mediciones reales. Los números de serie empiezan con SIM- y las observaciones/descripciones empiezan con [SINTÉTICO].",
+    "coherencia_con_manuales": {
+      "fabricante": "Quectel (Quectel Wireless Solutions Co., Ltd., Shanghai) — portadas de los manuales Quectel de data/manuals/",
+      "modelos": "BC660K-GL y BC950K-GL (BC660K-GL&BC950K-GL AT Commands Manual V1.4); placa BC660K-GL-TE-B (User Guide V1.0)",
+      "firmware": "Solo BC660KGLAAR01A01 y BC660KGLAAR01A03, que aparecen en los ejemplos de respuesta de revisión del AT Commands Manual V1.0 y V1.4 para BC660K-GL. Para BC950K-GL los manuales no documentan una cadena de firmware, por eso id_firmware queda en NULL.",
+      "tecnologia": "NB-IoT (LTE Cat NB2 en Hardware Design V1.5; NB1 Release 13 en los documentos Telecom/Personal AR)",
+      "red": "Banda 28 y APN nbiot.personal.com.ar según BC660K_NB1_TelecomAR_Consolidado.pdf",
+      "throughput": "Prueba con AT+QIPERF (AT Commands Manual V1.4, 7.13). Máximos de enlace de subida del Hardware Design V1.5: 16,7 kbps single-tone y 158,5 kbps multi-tone; todos los valores simulados quedan por debajo.",
+      "homologacion": "Los manuales no describen un proceso de certificación formal; las pruebas de homologación son criterios de aceptación de laboratorio simulados (registro en red y conexión de datos)."
+    },
+    "umbral_throughput_kbps": 10.0
+  },
+
+  "fabricantes": [
+    {"id_fabricante": 1, "nombre": "Quectel", "pais": "China"}
+  ],
+
+  "firmware": [
+    {"id_firmware": 1, "id_fabricante": 1, "modelo_compatible": "BC660K-GL", "version": "BC660KGLAAR01A01", "fecha_lanzamiento": null,
+     "notas": "Revisión tomada de los ejemplos de respuesta de ATI en el AT Commands Manual (V1.0 y V1.4). La fecha de lanzamiento no figura en los manuales."},
+    {"id_firmware": 2, "id_fabricante": 1, "modelo_compatible": "BC660K-GL", "version": "BC660KGLAAR01A03", "fecha_lanzamiento": null,
+     "notas": "Revisión tomada de los ejemplos de respuesta de revisión de software en el AT Commands Manual (V1.0 y V1.4). La fecha de lanzamiento no figura en los manuales."}
+  ],
+
+  "dispositivos": [
+    {"id_dispositivo": 1,  "id_fabricante": 1, "id_firmware": 1,    "modelo": "BC660K-GL",      "tecnologia": "NB-IoT", "numero_serie": "SIM-BC660K-0001",    "ubicacion": "Laboratorio IoT - Banco A", "estado": "activo",         "fecha_alta": "2025-03-10"},
+    {"id_dispositivo": 2,  "id_fabricante": 1, "id_firmware": 1,    "modelo": "BC660K-GL",      "tecnologia": "NB-IoT", "numero_serie": "SIM-BC660K-0002",    "ubicacion": "Laboratorio IoT - Banco A", "estado": "activo",         "fecha_alta": "2025-03-10"},
+    {"id_dispositivo": 3,  "id_fabricante": 1, "id_firmware": 1,    "modelo": "BC660K-GL",      "tecnologia": "NB-IoT", "numero_serie": "SIM-BC660K-0003",    "ubicacion": "Laboratorio IoT - Banco B", "estado": "en_laboratorio", "fecha_alta": "2025-03-24"},
+    {"id_dispositivo": 4,  "id_fabricante": 1, "id_firmware": 1,    "modelo": "BC660K-GL",      "tecnologia": "NB-IoT", "numero_serie": "SIM-BC660K-0004",    "ubicacion": "Depósito",                  "estado": "inactivo",       "fecha_alta": "2025-03-24"},
+    {"id_dispositivo": 5,  "id_fabricante": 1, "id_firmware": 2,    "modelo": "BC660K-GL",      "tecnologia": "NB-IoT", "numero_serie": "SIM-BC660K-0005",    "ubicacion": "Laboratorio IoT - Banco B", "estado": "activo",         "fecha_alta": "2025-04-07"},
+    {"id_dispositivo": 6,  "id_fabricante": 1, "id_firmware": 2,    "modelo": "BC660K-GL",      "tecnologia": "NB-IoT", "numero_serie": "SIM-BC660K-0006",    "ubicacion": "Laboratorio IoT - Banco C", "estado": "activo",         "fecha_alta": "2025-04-07"},
+    {"id_dispositivo": 7,  "id_fabricante": 1, "id_firmware": 2,    "modelo": "BC660K-GL",      "tecnologia": "NB-IoT", "numero_serie": "SIM-BC660K-0007",    "ubicacion": "Laboratorio IoT - Banco C", "estado": "en_laboratorio", "fecha_alta": "2025-05-12"},
+    {"id_dispositivo": 8,  "id_fabricante": 1, "id_firmware": 2,    "modelo": "BC660K-GL",      "tecnologia": "NB-IoT", "numero_serie": "SIM-BC660K-0008",    "ubicacion": "Campo - Prueba Telecom AR", "estado": "activo",         "fecha_alta": "2025-05-12"},
+    {"id_dispositivo": 9,  "id_fabricante": 1, "id_firmware": 2,    "modelo": "BC660K-GL",      "tecnologia": "NB-IoT", "numero_serie": "SIM-BC660K-0009",    "ubicacion": "Depósito",                  "estado": "baja",           "fecha_alta": "2025-06-02"},
+    {"id_dispositivo": 10, "id_fabricante": 1, "id_firmware": 2,    "modelo": "BC660K-GL",      "tecnologia": "NB-IoT", "numero_serie": "SIM-BC660K-0010",    "ubicacion": "Laboratorio IoT - Banco A", "estado": "activo",         "fecha_alta": "2025-06-02"},
+    {"id_dispositivo": 11, "id_fabricante": 1, "id_firmware": 2,    "modelo": "BC660K-GL-TE-B", "tecnologia": "NB-IoT", "numero_serie": "SIM-BC660KTEB-0001", "ubicacion": "Laboratorio IoT - Banco D", "estado": "en_laboratorio", "fecha_alta": "2025-09-15"},
+    {"id_dispositivo": 12, "id_fabricante": 1, "id_firmware": 2,    "modelo": "BC660K-GL-TE-B", "tecnologia": "NB-IoT", "numero_serie": "SIM-BC660KTEB-0002", "ubicacion": "Laboratorio IoT - Banco D", "estado": "activo",         "fecha_alta": "2025-09-15"},
+    {"id_dispositivo": 13, "id_fabricante": 1, "id_firmware": 1,    "modelo": "BC660K-GL-TE-B", "tecnologia": "NB-IoT", "numero_serie": "SIM-BC660KTEB-0003", "ubicacion": "Laboratorio IoT - Banco D", "estado": "en_laboratorio", "fecha_alta": "2025-10-06"},
+    {"id_dispositivo": 14, "id_fabricante": 1, "id_firmware": 2,    "modelo": "BC660K-GL-TE-B", "tecnologia": "NB-IoT", "numero_serie": "SIM-BC660KTEB-0004", "ubicacion": "Laboratorio IoT - Banco D", "estado": "activo",         "fecha_alta": "2025-10-06"},
+    {"id_dispositivo": 15, "id_fabricante": 1, "id_firmware": null, "modelo": "BC950K-GL",      "tecnologia": "NB-IoT", "numero_serie": "SIM-BC950K-0001",    "ubicacion": "Laboratorio IoT - Banco E", "estado": "activo",         "fecha_alta": "2025-11-03"},
+    {"id_dispositivo": 16, "id_fabricante": 1, "id_firmware": null, "modelo": "BC950K-GL",      "tecnologia": "NB-IoT", "numero_serie": "SIM-BC950K-0002",    "ubicacion": "Laboratorio IoT - Banco E", "estado": "en_laboratorio", "fecha_alta": "2025-11-03"},
+    {"id_dispositivo": 17, "id_fabricante": 1, "id_firmware": null, "modelo": "BC950K-GL",      "tecnologia": "NB-IoT", "numero_serie": "SIM-BC950K-0003",    "ubicacion": "Laboratorio IoT - Banco E", "estado": "activo",         "fecha_alta": "2025-11-17"},
+    {"id_dispositivo": 18, "id_fabricante": 1, "id_firmware": null, "modelo": "BC950K-GL",      "tecnologia": "NB-IoT", "numero_serie": "SIM-BC950K-0004",    "ubicacion": "Depósito",                  "estado": "inactivo",       "fecha_alta": "2025-11-17"},
+    {"id_dispositivo": 19, "id_fabricante": 1, "id_firmware": null, "modelo": "BC950K-GL",      "tecnologia": "NB-IoT", "numero_serie": "SIM-BC950K-0005",    "ubicacion": "Laboratorio IoT - Banco F", "estado": "en_laboratorio", "fecha_alta": "2026-01-12"},
+    {"id_dispositivo": 20, "id_fabricante": 1, "id_firmware": null, "modelo": "BC950K-GL",      "tecnologia": "NB-IoT", "numero_serie": "SIM-BC950K-0006",    "ubicacion": "Laboratorio IoT - Banco F", "estado": "activo",         "fecha_alta": "2026-01-12"}
+  ],
+
+  "pruebas": [
+    {"id_prueba": 1,  "id_dispositivo": 1,  "id_firmware": 1,    "tipo_prueba": "homologacion", "resultado": "aprobada",  "rendimiento_kbps": null, "fecha_prueba": "2025-03-17", "observaciones": "[SINTÉTICO] Registro en red NB-IoT (AT+CEREG: estado 1), banda 28 (AT+QBAND=1,28), APN nbiot.personal.com.ar e IP asignada (AT+CGPADDR=0)."},
+    {"id_prueba": 2,  "id_dispositivo": 2,  "id_firmware": 1,    "tipo_prueba": "homologacion", "resultado": "aprobada",  "rendimiento_kbps": null, "fecha_prueba": "2025-03-17", "observaciones": "[SINTÉTICO] Registro en red NB-IoT (AT+CEREG: estado 1), banda 28 (AT+QBAND=1,28), APN nbiot.personal.com.ar e IP asignada (AT+CGPADDR=0)."},
+    {"id_prueba": 3,  "id_dispositivo": 3,  "id_firmware": 1,    "tipo_prueba": "homologacion", "resultado": "aprobada",  "rendimiento_kbps": null, "fecha_prueba": "2025-03-31", "observaciones": "[SINTÉTICO] Registro en red NB-IoT (AT+CEREG: estado 1), banda 28 (AT+QBAND=1,28), APN nbiot.personal.com.ar e IP asignada (AT+CGPADDR=0)."},
+    {"id_prueba": 4,  "id_dispositivo": 4,  "id_firmware": 1,    "tipo_prueba": "homologacion", "resultado": "reprobada", "rendimiento_kbps": null, "fecha_prueba": "2025-03-31", "observaciones": "[SINTÉTICO] No logra el registro: AT+CEREG? permanece en estado 2 (buscando) con la banda 28 fijada."},
+    {"id_prueba": 5,  "id_dispositivo": 5,  "id_firmware": 1,    "tipo_prueba": "homologacion", "resultado": "aprobada",  "rendimiento_kbps": null, "fecha_prueba": "2025-04-14", "observaciones": "[SINTÉTICO] Registro en red NB-IoT (AT+CEREG: estado 1), banda 28 (AT+QBAND=1,28), APN nbiot.personal.com.ar e IP asignada (AT+CGPADDR=0). Probado con la revisión BC660KGLAAR01A01 antes de la actualización."},
+    {"id_prueba": 6,  "id_dispositivo": 6,  "id_firmware": 1,    "tipo_prueba": "homologacion", "resultado": "aprobada",  "rendimiento_kbps": null, "fecha_prueba": "2025-04-14", "observaciones": "[SINTÉTICO] Registro en red NB-IoT (AT+CEREG: estado 1), banda 28 (AT+QBAND=1,28), APN nbiot.personal.com.ar e IP asignada (AT+CGPADDR=0). Probado con la revisión BC660KGLAAR01A01 antes de la actualización."},
+    {"id_prueba": 7,  "id_dispositivo": 7,  "id_firmware": 2,    "tipo_prueba": "homologacion", "resultado": "aprobada",  "rendimiento_kbps": null, "fecha_prueba": "2025-05-19", "observaciones": "[SINTÉTICO] Registro en red NB-IoT (AT+CEREG: estado 1), banda 28 (AT+QBAND=1,28), APN nbiot.personal.com.ar e IP asignada (AT+CGPADDR=0)."},
+    {"id_prueba": 8,  "id_dispositivo": 8,  "id_firmware": 2,    "tipo_prueba": "homologacion", "resultado": "aprobada",  "rendimiento_kbps": null, "fecha_prueba": "2025-05-19", "observaciones": "[SINTÉTICO] Registro en red NB-IoT (AT+CEREG: estado 1), banda 28 (AT+QBAND=1,28), APN nbiot.personal.com.ar e IP asignada (AT+CGPADDR=0)."},
+    {"id_prueba": 9,  "id_dispositivo": 9,  "id_firmware": 2,    "tipo_prueba": "homologacion", "resultado": "reprobada", "rendimiento_kbps": null, "fecha_prueba": "2025-06-09", "observaciones": "[SINTÉTICO] El módulo deja de responder a comandos AT durante la secuencia de registro (AT+CFUN)."},
+    {"id_prueba": 10, "id_dispositivo": 10, "id_firmware": 2,    "tipo_prueba": "homologacion", "resultado": "aprobada",  "rendimiento_kbps": null, "fecha_prueba": "2025-06-09", "observaciones": "[SINTÉTICO] Registro en red NB-IoT (AT+CEREG: estado 1), banda 28 (AT+QBAND=1,28), APN nbiot.personal.com.ar e IP asignada (AT+CGPADDR=0)."},
+    {"id_prueba": 11, "id_dispositivo": 11, "id_firmware": 2,    "tipo_prueba": "homologacion", "resultado": "aprobada",  "rendimiento_kbps": null, "fecha_prueba": "2025-09-22", "observaciones": "[SINTÉTICO] Placa BC660K-GL-TE-B con módulo BC660K-GL. Registro en red NB-IoT (AT+CEREG: estado 1), banda 28 e IP asignada."},
+    {"id_prueba": 12, "id_dispositivo": 12, "id_firmware": 2,    "tipo_prueba": "homologacion", "resultado": "aprobada",  "rendimiento_kbps": null, "fecha_prueba": "2025-09-22", "observaciones": "[SINTÉTICO] Placa BC660K-GL-TE-B con módulo BC660K-GL. Registro en red NB-IoT (AT+CEREG: estado 1), banda 28 e IP asignada."},
+    {"id_prueba": 13, "id_dispositivo": 13, "id_firmware": 1,    "tipo_prueba": "homologacion", "resultado": "aprobada",  "rendimiento_kbps": null, "fecha_prueba": "2025-10-13", "observaciones": "[SINTÉTICO] Placa BC660K-GL-TE-B con módulo BC660K-GL. Registro en red NB-IoT (AT+CEREG: estado 1), banda 28 e IP asignada."},
+    {"id_prueba": 14, "id_dispositivo": 14, "id_firmware": 2,    "tipo_prueba": "homologacion", "resultado": "aprobada",  "rendimiento_kbps": null, "fecha_prueba": "2025-10-13", "observaciones": "[SINTÉTICO] Placa BC660K-GL-TE-B con módulo BC660K-GL. Registro en red NB-IoT (AT+CEREG: estado 1), banda 28 e IP asignada."},
+    {"id_prueba": 15, "id_dispositivo": 15, "id_firmware": null, "tipo_prueba": "homologacion", "resultado": "aprobada",  "rendimiento_kbps": null, "fecha_prueba": "2025-11-10", "observaciones": "[SINTÉTICO] Registro en red NB-IoT (AT+CEREG: estado 1) y conexión de datos. Revisión de firmware no informada en los manuales para BC950K-GL."},
+    {"id_prueba": 16, "id_dispositivo": 16, "id_firmware": null, "tipo_prueba": "homologacion", "resultado": "aprobada",  "rendimiento_kbps": null, "fecha_prueba": "2025-11-10", "observaciones": "[SINTÉTICO] Registro en red NB-IoT (AT+CEREG: estado 1) y conexión de datos. Revisión de firmware no informada en los manuales para BC950K-GL."},
+    {"id_prueba": 17, "id_dispositivo": 17, "id_firmware": null, "tipo_prueba": "homologacion", "resultado": "aprobada",  "rendimiento_kbps": null, "fecha_prueba": "2025-11-24", "observaciones": "[SINTÉTICO] Registro en red NB-IoT (AT+CEREG: estado 1) y conexión de datos. Revisión de firmware no informada en los manuales para BC950K-GL."},
+    {"id_prueba": 18, "id_dispositivo": 18, "id_firmware": null, "tipo_prueba": "homologacion", "resultado": "pendiente", "rendimiento_kbps": null, "fecha_prueba": "2025-11-24", "observaciones": "[SINTÉTICO] Prueba pendiente: dispositivo en depósito, aún no se ejecutó la secuencia de registro."},
+    {"id_prueba": 19, "id_dispositivo": 19, "id_firmware": null, "tipo_prueba": "homologacion", "resultado": "aprobada",  "rendimiento_kbps": null, "fecha_prueba": "2026-01-19", "observaciones": "[SINTÉTICO] Registro en red NB-IoT (AT+CEREG: estado 1) y conexión de datos. Revisión de firmware no informada en los manuales para BC950K-GL."},
+    {"id_prueba": 20, "id_dispositivo": 20, "id_firmware": null, "tipo_prueba": "homologacion", "resultado": "aprobada",  "rendimiento_kbps": null, "fecha_prueba": "2026-01-19", "observaciones": "[SINTÉTICO] Registro en red NB-IoT (AT+CEREG: estado 1) y conexión de datos. Revisión de firmware no informada en los manuales para BC950K-GL."},
+
+    {"id_prueba": 21, "id_dispositivo": 1,  "id_firmware": 1,    "tipo_prueba": "throughput",   "resultado": "aprobada",  "rendimiento_kbps": 18.4, "fecha_prueba": "2025-03-18", "observaciones": "[SINTÉTICO] AT+QIPERF, cliente UDP, sentido subida. Umbral de aceptación sintético: 10 kbps."},
+    {"id_prueba": 22, "id_dispositivo": 2,  "id_firmware": 1,    "tipo_prueba": "throughput",   "resultado": "aprobada",  "rendimiento_kbps": 22.1, "fecha_prueba": "2025-03-18", "observaciones": "[SINTÉTICO] AT+QIPERF, cliente UDP, sentido subida. Umbral de aceptación sintético: 10 kbps."},
+    {"id_prueba": 23, "id_dispositivo": 3,  "id_firmware": 1,    "tipo_prueba": "throughput",   "resultado": "aprobada",  "rendimiento_kbps": 27.9, "fecha_prueba": "2025-04-01", "observaciones": "[SINTÉTICO] AT+QIPERF, cliente UDP, sentido subida. Umbral de aceptación sintético: 10 kbps."},
+    {"id_prueba": 24, "id_dispositivo": 5,  "id_firmware": 1,    "tipo_prueba": "throughput",   "resultado": "aprobada",  "rendimiento_kbps": 24.3, "fecha_prueba": "2025-04-15", "observaciones": "[SINTÉTICO] AT+QIPERF, cliente UDP, sentido subida. Umbral de aceptación sintético: 10 kbps. Medido con BC660KGLAAR01A01."},
+    {"id_prueba": 25, "id_dispositivo": 6,  "id_firmware": 1,    "tipo_prueba": "throughput",   "resultado": "aprobada",  "rendimiento_kbps": 19.7, "fecha_prueba": "2025-04-15", "observaciones": "[SINTÉTICO] AT+QIPERF, cliente UDP, sentido subida. Umbral de aceptación sintético: 10 kbps. Medido con BC660KGLAAR01A01."},
+    {"id_prueba": 26, "id_dispositivo": 5,  "id_firmware": 2,    "tipo_prueba": "throughput",   "resultado": "aprobada",  "rendimiento_kbps": 25.1, "fecha_prueba": "2025-08-20", "observaciones": "[SINTÉTICO] AT+QIPERF, cliente UDP, sentido subida. Umbral de aceptación sintético: 10 kbps. Repetida tras actualizar a BC660KGLAAR01A03."},
+    {"id_prueba": 27, "id_dispositivo": 6,  "id_firmware": 2,    "tipo_prueba": "throughput",   "resultado": "aprobada",  "rendimiento_kbps": 20.5, "fecha_prueba": "2025-08-20", "observaciones": "[SINTÉTICO] AT+QIPERF, cliente UDP, sentido subida. Umbral de aceptación sintético: 10 kbps. Repetida tras actualizar a BC660KGLAAR01A03."},
+    {"id_prueba": 28, "id_dispositivo": 7,  "id_firmware": 2,    "tipo_prueba": "throughput",   "resultado": "aprobada",  "rendimiento_kbps": 31.7, "fecha_prueba": "2025-05-20", "observaciones": "[SINTÉTICO] AT+QIPERF, cliente UDP, sentido subida. Umbral de aceptación sintético: 10 kbps."},
+    {"id_prueba": 29, "id_dispositivo": 8,  "id_firmware": 2,    "tipo_prueba": "throughput",   "resultado": "reprobada", "rendimiento_kbps": 6.2,  "fecha_prueba": "2025-05-20", "observaciones": "[SINTÉTICO] AT+QIPERF, cliente UDP, sentido subida. Por debajo del umbral de 10 kbps con señal débil (AT+CESQ)."},
+    {"id_prueba": 30, "id_dispositivo": 10, "id_firmware": 2,    "tipo_prueba": "throughput",   "resultado": "aprobada",  "rendimiento_kbps": 35.2, "fecha_prueba": "2025-06-10", "observaciones": "[SINTÉTICO] AT+QIPERF, cliente UDP, sentido subida. Umbral de aceptación sintético: 10 kbps."},
+    {"id_prueba": 31, "id_dispositivo": 11, "id_firmware": 2,    "tipo_prueba": "throughput",   "resultado": "aprobada",  "rendimiento_kbps": 41.6, "fecha_prueba": "2025-09-23", "observaciones": "[SINTÉTICO] AT+QIPERF, cliente UDP, sentido subida. Umbral de aceptación sintético: 10 kbps."},
+    {"id_prueba": 32, "id_dispositivo": 12, "id_firmware": 2,    "tipo_prueba": "throughput",   "resultado": "aprobada",  "rendimiento_kbps": 38.0, "fecha_prueba": "2025-09-23", "observaciones": "[SINTÉTICO] AT+QIPERF, cliente UDP, sentido subida. Umbral de aceptación sintético: 10 kbps."},
+    {"id_prueba": 33, "id_dispositivo": 13, "id_firmware": 1,    "tipo_prueba": "throughput",   "resultado": "aprobada",  "rendimiento_kbps": 29.4, "fecha_prueba": "2025-10-14", "observaciones": "[SINTÉTICO] AT+QIPERF, cliente UDP, sentido subida. Umbral de aceptación sintético: 10 kbps."},
+    {"id_prueba": 34, "id_dispositivo": 14, "id_firmware": 2,    "tipo_prueba": "throughput",   "resultado": "aprobada",  "rendimiento_kbps": 33.8, "fecha_prueba": "2025-10-14", "observaciones": "[SINTÉTICO] AT+QIPERF, cliente UDP, sentido subida. Umbral de aceptación sintético: 10 kbps."},
+    {"id_prueba": 35, "id_dispositivo": 15, "id_firmware": null, "tipo_prueba": "throughput",   "resultado": "aprobada",  "rendimiento_kbps": 14.9, "fecha_prueba": "2025-11-11", "observaciones": "[SINTÉTICO] AT+QIPERF, cliente UDP, sentido subida. Umbral de aceptación sintético: 10 kbps."},
+    {"id_prueba": 36, "id_dispositivo": 16, "id_firmware": null, "tipo_prueba": "throughput",   "resultado": "reprobada", "rendimiento_kbps": 9.1,  "fecha_prueba": "2025-11-11", "observaciones": "[SINTÉTICO] AT+QIPERF, cliente UDP, sentido subida. Por debajo del umbral de 10 kbps."},
+    {"id_prueba": 37, "id_dispositivo": 17, "id_firmware": null, "tipo_prueba": "throughput",   "resultado": "aprobada",  "rendimiento_kbps": 16.5, "fecha_prueba": "2025-11-25", "observaciones": "[SINTÉTICO] AT+QIPERF, cliente UDP, sentido subida. Umbral de aceptación sintético: 10 kbps."},
+    {"id_prueba": 38, "id_dispositivo": 19, "id_firmware": null, "tipo_prueba": "throughput",   "resultado": "aprobada",  "rendimiento_kbps": 21.3, "fecha_prueba": "2026-01-20", "observaciones": "[SINTÉTICO] AT+QIPERF, cliente UDP, sentido subida. Umbral de aceptación sintético: 10 kbps."},
+    {"id_prueba": 39, "id_dispositivo": 20, "id_firmware": null, "tipo_prueba": "throughput",   "resultado": "aprobada",  "rendimiento_kbps": 12.7, "fecha_prueba": "2026-01-20", "observaciones": "[SINTÉTICO] AT+QIPERF, cliente UDP, sentido subida. Umbral de aceptación sintético: 10 kbps."}
+  ],
+
+  "incidentes": [
+    {"id_incidente": 1,  "id_dispositivo": 4,  "severidad": "alta",    "estado": "en_analisis", "fecha_apertura": "2025-04-02T14:20:00Z", "fecha_cierre": null,
+     "descripcion": "[SINTÉTICO] El módulo no registra en la red NB-IoT: AT+CEREG? devuelve estado 2 (buscando) de forma sostenida con AT+QBAND=1,28."},
+    {"id_incidente": 2,  "id_dispositivo": 9,  "severidad": "critica", "estado": "cerrado",     "fecha_apertura": "2025-07-15T09:05:00Z", "fecha_cierre": "2025-07-20T16:40:00Z",
+     "descripcion": "[SINTÉTICO] El módulo no responde a comandos AT después de AT+CFUN=0. Se da de baja el equipo."},
+    {"id_incidente": 3,  "id_dispositivo": 2,  "severidad": "media",   "estado": "resuelto",    "fecha_apertura": "2025-05-06T11:00:00Z", "fecha_cierre": "2025-05-08T17:10:00Z",
+     "descripcion": "[SINTÉTICO] No entra en Deep Sleep y el consumo es mayor al esperado; se revisó la configuración de AT+CPSMS y AT+QSCLK."},
+    {"id_incidente": 4,  "id_dispositivo": 8,  "severidad": "baja",    "estado": "cerrado",     "fecha_apertura": "2025-05-21T08:45:00Z", "fecha_cierre": "2025-05-27T10:00:00Z",
+     "descripcion": "[SINTÉTICO] Rendimiento inferior al esperado en AT+QIPERF por señal débil (AT+CESQ) en el punto de prueba de campo."},
+    {"id_incidente": 5,  "id_dispositivo": 12, "severidad": "media",   "estado": "resuelto",    "fecha_apertura": "2025-10-01T13:30:00Z", "fecha_cierre": "2025-10-03T09:15:00Z",
+     "descripcion": "[SINTÉTICO] El APN configurado con AT+QCGDEFCONT no se aplicó tras el reinicio y no se obtuvo dirección IP (AT+CGPADDR)."},
+    {"id_incidente": 6,  "id_dispositivo": 15, "severidad": "alta",    "estado": "abierto",     "fecha_apertura": "2025-11-12T10:10:00Z", "fecha_cierre": null,
+     "descripcion": "[SINTÉTICO] Sin conexión de datos: AT+CGATT=1 devuelve error luego del registro en la red."},
+    {"id_incidente": 7,  "id_dispositivo": 18, "severidad": "media",   "estado": "en_analisis", "fecha_apertura": "2025-12-03T15:25:00Z", "fecha_cierre": null,
+     "descripcion": "[SINTÉTICO] Registro intermitente en banda 28; se evalúa búsqueda automática de bandas con AT+QBAND=0."},
+    {"id_incidente": 8,  "id_dispositivo": 5,  "severidad": "baja",    "estado": "resuelto",    "fecha_apertura": "2025-08-19T12:00:00Z", "fecha_cierre": "2025-08-20T08:30:00Z",
+     "descripcion": "[SINTÉTICO] La revisión informada por ATI (BC660KGLAAR01A03) no coincidía con la registrada en el inventario (BC660KGLAAR01A01) tras actualizar el equipo."},
+    {"id_incidente": 9,  "id_dispositivo": 16, "severidad": "media",   "estado": "en_analisis", "fecha_apertura": "2025-11-13T09:40:00Z", "fecha_cierre": null,
+     "descripcion": "[SINTÉTICO] Latencia alta en la transferencia de datos; AT+QNBIOTRAI=1 no reduce el tiempo de liberación de RRC como se esperaba."},
+    {"id_incidente": 10, "id_dispositivo": 1,  "severidad": "baja",    "estado": "cerrado",     "fecha_apertura": "2025-06-23T16:05:00Z", "fecha_cierre": "2025-06-30T12:00:00Z",
+     "descripcion": "[SINTÉTICO] Reinicios espontáneos luego de AT+CFUN=1 durante pruebas con alimentación inestable."},
+    {"id_incidente": 11, "id_dispositivo": 20, "severidad": "alta",    "estado": "abierto",     "fecha_apertura": "2026-01-21T10:50:00Z", "fecha_cierre": null,
+     "descripcion": "[SINTÉTICO] No se obtiene dirección IP: AT+CGPADDR=0 no devuelve dirección después del registro en la red."},
+    {"id_incidente": 12, "id_dispositivo": 13, "severidad": "baja",    "estado": "resuelto",    "fecha_apertura": "2025-10-20T14:00:00Z", "fecha_cierre": "2025-10-22T11:30:00Z",
+     "descripcion": "[SINTÉTICO] Con AT+COPS=0 el equipo no selecciona la red esperada; se resolvió fijando la banda con AT+QBAND."}
+  ]
+}
