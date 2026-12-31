@@ -78,6 +78,12 @@ def test_toc_sections_are_flagged_not_dropped(sample_pdf):
     assert by_title["1 Intro"].kind == "content"
 
 
+def test_block_pages_align_with_text_blocks(sample_pdf):
+    for seg in extract_document(sample_pdf, "doc").segments:
+        assert len(seg.block_pages) == len(seg.text.split("\n\n"))
+        assert min(seg.block_pages) == seg.page_start and max(seg.block_pages) == seg.page_end
+
+
 def test_page_ranges_are_one_based(sample_pdf):
     by_title = {s.title: s for s in extract_document(sample_pdf, "doc").segments}
     assert (by_title["2 Comandos"].page_start, by_title["2 Comandos"].page_end) == (3, 3)

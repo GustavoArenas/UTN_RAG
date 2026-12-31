@@ -56,6 +56,9 @@ class Segment:
     page_end: int
     text: str
     heading_located: bool
+    # Página física de cada bloque; `text` es la unión de los bloques con "\n\n", así que
+    # len(block_pages) == len(text.split("\n\n")). Permite ubicar páginas al subdividir una sección.
+    block_pages: tuple[int, ...] = field(default_factory=tuple)
 
 
 @dataclass(frozen=True)
@@ -192,6 +195,7 @@ def build_segments(blocks: list[Block], toc: list[list]) -> tuple[list[Segment],
                 page_end=front[-1].page,
                 text="\n\n".join(b.text for b in front),
                 heading_located=True,
+                block_pages=tuple(b.page for b in front),
             )
         )
 
@@ -213,6 +217,7 @@ def build_segments(blocks: list[Block], toc: list[list]) -> tuple[list[Segment],
                 page_end=chunk[-1].page if chunk else page,
                 text="\n\n".join(b.text for b in chunk),
                 heading_located=located,
+                block_pages=tuple(b.page for b in chunk),
             )
         )
     return segments, warnings
