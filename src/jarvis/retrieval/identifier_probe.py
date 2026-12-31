@@ -113,7 +113,8 @@ def render(cases: list[Case], ranks: dict[str, dict[str, list[int | None]]], mod
         "",
     ]
     for form, template in FORMS.items():
-        lines += [f"## Consulta «{template}»", "", f"| método | Hit@1 | Hit@{TOP} | MRR@10 |", "|---|---:|---:|---:|"]
+        shown = template.replace("{id}", "<comando>")
+        lines += [f"## Consulta «{shown}»", "", f"| método | Hit@1 | Hit@{TOP} | MRR@10 |", "|---|---:|---:|---:|"]
         for method in METHODS:
             if method in ranks[form] and ranks[form][method]:
                 h1, h5, mrr = summarize(ranks[form][method])
@@ -139,8 +140,12 @@ def render(cases: list[Case], ranks: dict[str, dict[str, list[int | None]]], mod
         "",
         "## Lectura honesta",
         "",
-        "- La etiqueta es el título de la sección; una sección que explica un comando sin nombrarlo "
-        "en el título no cuenta como relevante, así que las cifras subestiman.",
+        "- **Sesgo a favor de BM25.** La etiqueta es el título de la sección, y ese mismo título está dentro "
+        "del texto que indexa BM25. Que BM25 llegue a 1,00 en parte lo garantiza la forma de medir; no "
+        "demuestra que sea mejor en general.",
+        "- Una sección que explica un comando sin nombrarlo en el título no cuenta como relevante.",
+        "- En este corpus el denso multilingüe ya recupera bien los comandos exactos, así que la diferencia "
+        "con el híbrido es chica. La ventaja del híbrido hay que medirla con preguntas que no nombran el comando.",
         "- Son consultas de comando exacto. No miden preguntas conceptuales ni en español sin código.",
         "- El rescate exacto puede subir el resultado por construcción: se informa por separado.",
         "",

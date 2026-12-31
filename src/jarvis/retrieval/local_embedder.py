@@ -34,7 +34,11 @@ class SentenceTransformerEmbedder:
         self._model = SentenceTransformer(model_name, device=device)
         self._batch_size = batch_size
         self.model_name = model_name
-        self.dimensions = int(self._model.get_sentence_embedding_dimension())
+        # sentence-transformers renombró el método; se acepta el nombre nuevo y el anterior.
+        get_dim = getattr(self._model, "get_embedding_dimension", None) or getattr(
+            self._model, "get_sentence_embedding_dimension"
+        )
+        self.dimensions = int(get_dim())
         self.max_tokens = int(self._model.max_seq_length)
 
     @property
