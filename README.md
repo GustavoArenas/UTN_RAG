@@ -34,9 +34,26 @@ Requiere Python 3.11 o superior.
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
+pip install -e ".[dev,rag]"
 copy .env.example .env   # completar las claves; .env no se sube a Git
 pytest
 ```
 
-Los manuales, las bases locales y las claves no se versionan.
+Las claves y las bases locales no se versionan.
+
+## Pipeline de ingesta y recuperación (local, sin claves)
+
+Cada paso lee lo del anterior y escribe un informe en `reports/`:
+
+```powershell
+python -m jarvis.ingestion.inventory_report     # reports/inventario.md
+python -m jarvis.ingestion.extraction_report    # reports/extraccion.md  (data/staging/extracted)
+python -m jarvis.ingestion.chunking_report      # reports/chunking.md    (data/staging/chunks)
+python -m jarvis.retrieval.ranking_report --rerank   # reports/recuperacion.md
+```
+
+El piloto está en `config/corpus.yaml` (6 PDF, aprobados solo para uso local). Enviar texto a Gemini o
+Pinecone requiere una aprobación externa explícita ahí.
+
+**Re-ranking.** `--rerank` descarga `BAAI/bge-reranker-v2-m3` (~2,3 GB) la primera vez. En redes que
+bloquean el CDN de Hugging Face (error 403), definir `HF_HUB_DISABLE_XET=1` antes de ejecutarlo.

@@ -19,7 +19,7 @@ No agregar frameworks ni bases nuevas sin acuerdo. Verificar versiones y APIs an
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
+pip install -e ".[dev,rag]"
 pytest
 ```
 
