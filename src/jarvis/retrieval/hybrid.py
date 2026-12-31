@@ -47,6 +47,7 @@ class HybridRetriever:
         dense: DenseIndex | None = None,
         embedder: EmbeddingProvider | None = None,
         reranker: Reranker | None = None,
+        exact_rescue: bool = True,
     ) -> None:
         if (dense is None) != (embedder is None):
             raise ValueError("dense y embedder se dan juntos o ninguno de los dos")
@@ -55,6 +56,7 @@ class HybridRetriever:
         self._store, self._children, self._lexical = store, children, lexical
         self._cfg, self._index_version = cfg, index_version
         self._dense, self._embedder, self._reranker = dense, embedder, reranker
+        self._exact_rescue = exact_rescue  # intervención etiquetada: se puede apagar para medir sin ella
 
     # -- filtros ---------------------------------------------------------------------------
     def _allowed(self, request: QueryRequest) -> set[str] | None:
@@ -100,7 +102,7 @@ class HybridRetriever:
         matches = find_exact_matches(identifiers, scope)
         in_set = {h.parent_id for h in candidates}
         rescued: list[str] = []
-        for m in matches:
+        for m in matches if self._exact_rescue else []:
             if m.kind == "definition" and m.parent_id not in in_set and m.parent_id not in rescued:
                 rescued.append(m.parent_id)
         if rescued:

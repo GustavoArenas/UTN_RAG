@@ -59,6 +59,28 @@ def test_dense_build_rejects_wrong_vector_count_and_roundtrips(tmp_path):
     assert DenseIndex.load(tmp_path / "v.npz").search(q, 3) == index.search(q, 3)
 
 
+def test_index_from_another_embedding_space_is_rejected_on_load(tmp_path):
+    from jarvis.retrieval.local_embedder import embedding_fingerprint
+
+    _, children = make_corpus()
+    fp = embedding_fingerprint("p", "modelo-a", DIM)
+    DenseIndex.build(children, EMB, DIM, 4, fingerprint=fp).save(tmp_path / "i.npz")
+    assert DenseIndex.load(tmp_path / "i.npz", expected_fingerprint=fp).fingerprint == fp
+    with pytest.raises(EmbeddingError):
+        DenseIndex.load(tmp_path / "i.npz", expected_fingerprint=embedding_fingerprint("p", "modelo-b", DIM))
+    DenseIndex.build(children, EMB, DIM, 4).save(tmp_path / "sin.npz")  # sin huella declarada
+    with pytest.raises(EmbeddingError):
+        DenseIndex.load(tmp_path / "sin.npz", expected_fingerprint=fp)
+
+
+def test_fingerprint_depends_on_every_part_of_the_configuration():
+    from jarvis.retrieval.local_embedder import embedding_fingerprint as f
+
+    base = f("p", "m", 768)
+    assert base == f("p", "m", 768)
+    assert len({base, f("q", "m", 768), f("p", "n", 768), f("p", "m", 1024), f("p", "m", 768, False)}) == 5
+
+
 def test_embedding_text_has_deterministic_header_and_keeps_literal_child_text():
     _, children = make_corpus()
     text = build_embedding_text(children[0])
@@ -113,6 +135,30 @@ def test_exact_rescue_adds_the_defining_parent_and_is_reported_separately():
     assert trace.rescued_parent_ids == ["p-open"]
     assert "p-open" in [h.parent_id for h in trace.result.ranked_parents]
     assert "p-open" not in [h.parent_id for h in trace.result.ranked_fused]  # no figura en el ranking híbrido
+
+
+def test_exact_rescue_can_be_turned_off_to_measure_the_pure_hybrid():
+    parents, children = make_corpus()
+
+    class LexicalLeavesItBehind(LexicalIndex):
+        def search(self, query, top_k, allowed=None):
+            return [h for h in super().search(query, top_k, allowed) if h.parent_id != "p-open"]
+
+    class DenseLeavesItBehind(DenseIndex):
+        def search(self, query_vector, top_k, allowed=None):
+            return [h for h in super().search(query_vector, top_k, allowed) if h.parent_id != "p-open"]
+
+    def build(rescue):
+        return HybridRetriever(
+            store=make_store(parents, children), children=children,
+            lexical=LexicalLeavesItBehind(children, k1=1.5, b=0.75), cfg=CFG, index_version="t",
+            dense=DenseLeavesItBehind.build(children, EMB, DIM, 4), embedder=EMB, exact_rescue=rescue,
+        )
+
+    assert build(True).retrieve_with_trace(_req("AT+QMTOPEN")).rescued_parent_ids == ["p-open"]
+    off = build(False).retrieve_with_trace(_req("AT+QMTOPEN"))
+    assert off.rescued_parent_ids == []
+    assert "p-open" not in [h.parent_id for h in off.result.ranked_parents]
 
 
 def test_filters_version_empty_scope_and_unsupported_filters_are_not_silently_widened():

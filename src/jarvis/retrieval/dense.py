@@ -57,7 +57,9 @@ def normalize_vector(vector: Sequence[float], dimensions: int) -> np.ndarray:
 
 
 class DenseIndex:
-    def __init__(self, child_ids: list[str], parent_ids: list[str], vectors: np.ndarray) -> None:
+    def __init__(
+        self, child_ids: list[str], parent_ids: list[str], vectors: np.ndarray, fingerprint: str = ""
+    ) -> None:
         if not (len(child_ids) == len(parent_ids) == vectors.shape[0]):
             raise ValueError("child_ids, parent_ids y vectores deben tener la misma cantidad")
         if len(set(child_ids)) != len(child_ids):
@@ -66,10 +68,17 @@ class DenseIndex:
         self._parent_ids = parent_ids
         self._vectors = vectors.astype(np.float32, copy=False)
         self.dimensions = int(vectors.shape[1])
+        # Huella del espacio vectorial (proveedor, modelo, dimensión, texto embebido). Vacía = sin declarar.
+        self.fingerprint = fingerprint
 
     @classmethod
     def build(
-        cls, children: Sequence[Child], embedder: EmbeddingProvider, dimensions: int, batch_size: int
+        cls,
+        children: Sequence[Child],
+        embedder: EmbeddingProvider,
+        dimensions: int,
+        batch_size: int,
+        fingerprint: str = "",
     ) -> DenseIndex:
         if not children:
             raise ValueError("No se puede indexar una lista vacía de hijos")
@@ -84,7 +93,8 @@ class DenseIndex:
                 raise EmbeddingError(f"El proveedor devolvió {len(raw)} vectores para {len(batch)} textos")
             vectors.extend(normalize_vector(v, dimensions) for v in raw)
         return cls(
-            [c.child_id for c in children], [c.parent_id for c in children], np.vstack(vectors)
+            [c.child_id for c in children], [c.parent_id for c in children], np.vstack(vectors),
+            fingerprint=fingerprint,
         )
 
     def search(
@@ -109,10 +119,17 @@ class DenseIndex:
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         np.savez(
             path, child_ids=np.array(self._child_ids), parent_ids=np.array(self._parent_ids),
-            vectors=self._vectors,
+            vectors=self._vectors, fingerprint=np.array(self.fingerprint),
         )
 
     @classmethod
-    def load(cls, path: Path) -> DenseIndex:
+    def load(cls, path: Path, expected_fingerprint: str | None = None) -> DenseIndex:
+        """Si se da `expected_fingerprint`, un índice de otro espacio vectorial se rechaza."""
         with np.load(path, allow_pickle=False) as data:
-            return cls(list(data["child_ids"]), list(data["parent_ids"]), data["vectors"])
+            stored = str(data["fingerprint"]) if "fingerprint" in data.files else ""
+            if expected_fingerprint is not None and stored != expected_fingerprint:
+                raise EmbeddingError(
+                    f"El índice fue construido con otro modelo o configuración "
+                    f"(huella {stored or 'ausente'}, se esperaba {expected_fingerprint}); hay que reindexar."
+                )
+            return cls(list(data["child_ids"]), list(data["parent_ids"]), data["vectors"], stored)
